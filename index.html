@@ -1,0 +1,2093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Round Treasury — Sales Intelligence System</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #F5F5EE;
+  --lime: #C9F23A;
+  --lime-dim: #D8F56A;
+  --lime-deep: #A8D420;
+  --ink: #1A1A14;
+  --ink-mid: #3D3D30;
+  --ink-light: #7A7A6A;
+  --ink-ghost: #B8B8A8;
+  --surface: #EDEDE5;
+  --surface-2: #E4E4DB;
+  --border: rgba(26,26,20,0.11);
+  --border-strong: rgba(26,26,20,0.22);
+  --product-1: #1A3A2A;
+  --product-2: #2A1A3A;
+  --product-3: #1A2A3A;
+  --product-4: #3A2A1A;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'DM Mono', monospace;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── HEADER ── */
+header {
+  padding: 20px 40px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1.5px solid var(--border);
+  background: var(--cream);
+  position: sticky;
+  top: 0;
+  z-index: 200;
+}
+.logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 17px;
+  letter-spacing: -0.02em;
+}
+.logo span {
+  background: var(--lime);
+  color: var(--ink);
+  padding: 2px 8px;
+  border-radius: 3px;
+}
+.header-divider { color: var(--ink-ghost); font-size: 14px; }
+.header-title {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+}
+.header-right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.version-tag {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-ghost);
+  border: 1px solid var(--border);
+  padding: 3px 9px;
+  border-radius: 2px;
+}
+
+/* ── TAB NAV ── */
+.tab-nav {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1.5px solid var(--border);
+  background: var(--cream);
+  position: sticky;
+  top: 61px;
+  z-index: 190;
+  padding: 0 40px;
+  gap: 0;
+}
+.tab-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 24px 13px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: 'Syne', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-light);
+  letter-spacing: 0.04em;
+  border-bottom: 2.5px solid transparent;
+  margin-bottom: -1.5px;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+.tab-btn:hover { color: var(--ink); }
+.tab-btn.active {
+  color: var(--ink);
+  border-bottom-color: var(--lime-deep);
+}
+.tab-number {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--surface);
+  font-size: 10px;
+  font-family: 'DM Mono', monospace;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-light);
+  transition: all 0.15s ease;
+}
+.tab-btn.active .tab-number {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+/* ── LAYOUT ── */
+.tab-pane { display: none; }
+.tab-pane.active { display: flex; min-height: calc(100vh - 111px); }
+
+/* ══════════════════════════════════════
+   SECTION 1: DISCOVER
+══════════════════════════════════════ */
+.discover-layout {
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  width: 100%;
+}
+.sidebar {
+  border-right: 1.5px solid var(--border);
+  padding: 28px 0;
+  background: var(--surface);
+  position: sticky;
+  top: 111px;
+  height: calc(100vh - 111px);
+  overflow-y: auto;
+}
+.sidebar-label {
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-ghost);
+  padding: 0 22px 14px;
+  font-weight: 500;
+}
+.persona-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 13px 22px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: 'Syne', sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-mid);
+  border-left: 3px solid transparent;
+  transition: all 0.12s ease;
+  line-height: 1.3;
+}
+.persona-btn:hover { background: var(--surface-2); color: var(--ink); }
+.persona-btn.active { background: var(--cream); color: var(--ink); border-left-color: var(--lime); font-weight: 700; }
+.persona-sub {
+  display: block;
+  font-family: 'DM Mono', monospace;
+  font-size: 9.5px;
+  font-weight: 400;
+  color: var(--ink-ghost);
+  margin-top: 2px;
+  letter-spacing: 0.02em;
+}
+.discover-main {
+  padding: 36px 48px 80px;
+  max-width: 880px;
+  flex: 1;
+}
+.persona-head { margin-bottom: 32px; }
+.persona-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.persona-desc {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--ink-light);
+  letter-spacing: 0.02em;
+  line-height: 1.65;
+  max-width: 540px;
+}
+.persona-desc strong { color: var(--ink-mid); font-weight: 500; }
+.section-eyebrow {
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-ghost);
+  margin-bottom: 18px;
+}
+.job-list { display: flex; flex-direction: column; gap: 10px; }
+.job-card {
+  border: 1.5px solid var(--border);
+  border-radius: 5px;
+  overflow: hidden;
+  transition: border-color 0.15s;
+}
+.job-card.open { border-color: var(--lime-deep); }
+.job-header {
+  display: flex;
+  align-items: center;
+  padding: 15px 18px;
+  cursor: pointer;
+  background: var(--cream);
+  gap: 12px;
+  user-select: none;
+  transition: background 0.1s;
+}
+.job-header:hover { background: var(--surface); }
+.job-card.open .job-header { background: var(--surface); border-bottom: 1px solid var(--border); }
+.job-num {
+  font-size: 9.5px;
+  color: var(--ink-ghost);
+  min-width: 22px;
+  font-weight: 500;
+}
+.job-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+  flex: 1;
+  line-height: 1.3;
+}
+.toggle-icon {
+  font-size: 14px;
+  color: var(--ink-ghost);
+  transition: transform 0.2s, color 0.15s;
+}
+.job-card.open .toggle-icon,
+.problem-item.open .p-toggle { transform: rotate(180deg); color: var(--lime-deep); }
+.problems-area { display: none; background: var(--surface); }
+.job-card.open .problems-area { display: block; }
+.problem-item { border-bottom: 1px solid var(--border); overflow: hidden; }
+.problem-item:last-child { border-bottom: none; }
+.problem-header {
+  display: flex;
+  align-items: flex-start;
+  padding: 13px 18px 13px 36px;
+  cursor: pointer;
+  gap: 11px;
+  user-select: none;
+  transition: background 0.1s;
+}
+.problem-header:hover { background: var(--surface-2); }
+.problem-item.open .problem-header { background: var(--surface-2); border-bottom: 1px solid var(--border); }
+.p-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--ink-ghost);
+  flex-shrink: 0;
+  margin-top: 5px;
+  transition: background 0.15s;
+}
+.problem-item.open .p-dot { background: var(--lime-deep); }
+.p-text {
+  font-size: 12px;
+  color: var(--ink-mid);
+  flex: 1;
+  line-height: 1.5;
+  font-style: italic;
+}
+.p-toggle {
+  font-size: 12px;
+  color: var(--ink-ghost);
+  flex-shrink: 0;
+  margin-top: 2px;
+  transition: transform 0.2s, color 0.15s;
+}
+.questions-area {
+  display: none;
+  padding: 18px 18px 18px 50px;
+  background: var(--cream);
+}
+.problem-item.open .questions-area { display: block; }
+.q-block { margin-bottom: 18px; }
+.q-block:last-child { margin-bottom: 0; }
+.q-label-row { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; }
+.q-badge {
+  font-size: 8.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 500;
+  padding: 3px 8px;
+  border-radius: 2px;
+}
+.q-badge.disc { background: var(--lime); color: var(--ink); }
+.q-badge.expl { background: var(--ink); color: var(--lime); }
+.q-hint { font-size: 9.5px; color: var(--ink-light); letter-spacing: 0.03em; }
+.q-list { display: flex; flex-direction: column; gap: 7px; }
+.q-item {
+  font-size: 11.5px;
+  color: var(--ink-mid);
+  line-height: 1.6;
+  padding: 9px 13px;
+  border-left: 2.5px solid var(--lime);
+  background: var(--surface);
+  border-radius: 0 3px 3px 0;
+}
+.q-item.expl-q { border-left-color: var(--ink); background: var(--surface-2); }
+.discover-legend {
+  margin-top: 44px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 24px;
+}
+.legend-item { display: flex; align-items: center; gap: 8px; font-size: 10.5px; color: var(--ink-light); }
+.legend-swatch { width: 10px; height: 10px; border-radius: 2px; }
+
+/* ══════════════════════════════════════
+   SECTION 2: PRODUCTS
+══════════════════════════════════════ */
+.products-layout {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 40px 48px 80px;
+}
+.products-intro { margin-bottom: 36px; }
+.products-intro h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.products-intro p {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--ink-light);
+  line-height: 1.65;
+  max-width: 560px;
+}
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+.product-card {
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.product-card-header {
+  padding: 20px 22px 18px;
+  border-bottom: 1.5px solid var(--border);
+}
+.product-tag {
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+  margin-bottom: 8px;
+  opacity: 0.65;
+}
+.product-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.product-tagline {
+  margin-top: 6px;
+  font-size: 11px;
+  line-height: 1.55;
+  opacity: 0.75;
+}
+
+/* product color themes */
+.product-card.p1 .product-card-header { background: var(--product-1); color: #E8F5E4; }
+.product-card.p1 .product-tag { color: #7DCF90; }
+.product-card.p2 .product-card-header { background: var(--product-2); color: #EDE8F5; }
+.product-card.p2 .product-tag { color: #B07DCF; }
+.product-card.p3 .product-card-header { background: var(--product-3); color: #E4EEF5; }
+.product-card.p3 .product-tag { color: #7DB5CF; }
+.product-card.p4 .product-card-header { background: var(--product-4); color: #F5EEE4; }
+.product-card.p4 .product-tag { color: #CFA87D; }
+
+.product-jobs { padding: 6px 0; }
+
+.product-job {
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+.product-job:last-child { border-bottom: none; }
+
+.pj-header {
+  display: flex;
+  align-items: center;
+  padding: 13px 20px;
+  cursor: pointer;
+  gap: 10px;
+  user-select: none;
+  transition: background 0.1s;
+}
+.pj-header:hover { background: var(--surface); }
+.product-job.open .pj-header { background: var(--surface); border-bottom: 1px solid var(--border); }
+.pj-label {
+  font-family: 'Syne', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  flex: 1;
+  line-height: 1.3;
+}
+.pj-toggle {
+  font-size: 12px;
+  color: var(--ink-ghost);
+  transition: transform 0.2s, color 0.15s;
+}
+.product-job.open .pj-toggle { transform: rotate(180deg); color: var(--lime-deep); }
+
+.fixes-area { display: none; background: var(--surface); }
+.product-job.open .fixes-area { display: block; }
+
+.fix-item {
+  padding: 13px 20px 13px 32px;
+  border-bottom: 1px solid var(--border);
+}
+.fix-item:last-child { border-bottom: none; }
+
+.fix-header { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+.fix-icon {
+  width: 22px; height: 22px;
+  border-radius: 4px;
+  background: var(--lime);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  margin-top: 1px;
+}
+.fix-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+  flex: 1;
+}
+.fix-desc {
+  font-size: 11px;
+  color: var(--ink-mid);
+  line-height: 1.6;
+  margin-bottom: 9px;
+  padding-left: 32px;
+}
+.fix-vp {
+  margin-left: 32px;
+  padding: 9px 12px;
+  background: var(--cream);
+  border-left: 2.5px solid var(--lime-deep);
+  border-radius: 0 3px 3px 0;
+}
+.fix-vp-label {
+  font-size: 8.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-ghost);
+  margin-bottom: 4px;
+}
+.fix-vp-text {
+  font-size: 11px;
+  color: var(--ink);
+  line-height: 1.55;
+}
+
+/* ══════════════════════════════════════
+   SECTION 3: MATCH
+══════════════════════════════════════ */
+.match-layout {
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  width: 100%;
+}
+.match-main {
+  padding: 36px 48px 80px;
+  max-width: 920px;
+}
+.match-intro { margin-bottom: 32px; }
+.match-intro h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.match-intro p {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--ink-light);
+  line-height: 1.65;
+  max-width: 560px;
+}
+.match-cards { display: flex; flex-direction: column; gap: 12px; }
+.match-card {
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.match-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 20px;
+  cursor: pointer;
+  background: var(--cream);
+  user-select: none;
+  transition: background 0.1s;
+}
+.match-card-header:hover { background: var(--surface); }
+.match-card.open .match-card-header { background: var(--surface); border-bottom: 1px solid var(--border); }
+.match-pain-tag {
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 500;
+  padding: 3px 8px;
+  border-radius: 2px;
+  background: var(--surface-2);
+  color: var(--ink-mid);
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.match-pain-text {
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  flex: 1;
+  line-height: 1.35;
+}
+.match-toggle {
+  font-size: 14px;
+  color: var(--ink-ghost);
+  transition: transform 0.2s, color 0.15s;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.match-card.open .match-toggle { transform: rotate(180deg); color: var(--lime-deep); }
+.match-body { display: none; padding: 20px; background: var(--surface); }
+.match-card.open .match-body { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.match-col-label {
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-ghost);
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+.product-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 4px 10px;
+  border-radius: 3px;
+  margin-bottom: 8px;
+}
+.pill-p1 { background: var(--product-1); color: #C9F2A0; }
+.pill-p2 { background: var(--product-2); color: #D4C9F2; }
+.pill-p3 { background: var(--product-3); color: #C9DFF2; }
+.pill-p4 { background: var(--product-4); color: #F2DCC9; }
+
+.match-feature-list { margin-bottom: 10px; }
+.match-feature {
+  font-size: 11px;
+  color: var(--ink-mid);
+  line-height: 1.55;
+  padding: 2px 0 2px 12px;
+  border-left: 2px solid var(--lime);
+  margin-bottom: 5px;
+}
+.bridge-box {
+  background: var(--cream);
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  padding: 12px 14px;
+  grid-column: 1 / -1;
+}
+.bridge-label {
+  font-size: 8.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lime-deep);
+  font-weight: 500;
+  margin-bottom: 7px;
+}
+.bridge-text {
+  font-size: 12px;
+  color: var(--ink);
+  line-height: 1.65;
+  font-style: italic;
+}
+
+/* scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--ink-ghost); border-radius: 4px; }
+
+/* responsive tweak */
+@media (max-width: 900px) {
+  .product-grid { grid-template-columns: 1fr; }
+  .match-card.open .match-body { grid-template-columns: 1fr; }
+  .discover-layout, .match-layout { grid-template-columns: 1fr; }
+  .sidebar { display: none; }
+}
+
+<style>
+.playbook-layout {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 40px 48px 80px;
+  max-width: 960px;
+}
+.playbook-intro { margin-bottom: 40px; }
+.playbook-intro h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.playbook-intro p {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--ink-light);
+  line-height: 1.65;
+  max-width: 600px;
+}
+.playbook-stage-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.playbook-stage {
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.playbook-stage-header {
+  padding: 18px 22px 16px;
+  border-bottom: 1.5px solid var(--border);
+}
+.stage-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 2px;
+  margin-bottom: 10px;
+}
+.stage-badge.cold { background: var(--ink); color: var(--lime); }
+.stage-badge.expl { background: var(--lime); color: var(--ink); }
+.stage-heading {
+  font-family: 'Syne', sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.stage-meta {
+  margin-top: 5px;
+  font-size: 11px;
+  color: var(--ink-light);
+  line-height: 1.5;
+}
+.playbook-body { padding: 8px 0; }
+.pb-section {
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+.pb-section:last-child { border-bottom: none; }
+.pb-section-header {
+  display: flex;
+  align-items: center;
+  padding: 12px 22px;
+  cursor: pointer;
+  gap: 10px;
+  user-select: none;
+  transition: background 0.1s;
+}
+.pb-section-header:hover { background: var(--surface); }
+.pb-section.open .pb-section-header { background: var(--surface); border-bottom: 1px solid var(--border); }
+.pb-section-icon {
+  width: 22px; height: 22px;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  flex-shrink: 0;
+  font-family: 'DM Mono', monospace;
+  font-weight: 500;
+}
+.pb-section-icon.must { background: var(--lime); color: var(--ink); }
+.pb-section-icon.meddic { background: var(--ink); color: var(--lime); }
+.pb-section-icon.action { background: var(--surface-2); color: var(--ink-mid); }
+.pb-section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  flex: 1;
+  line-height: 1.3;
+}
+.pb-section-toggle {
+  font-size: 12px;
+  color: var(--ink-ghost);
+  transition: transform 0.2s, color 0.15s;
+}
+.pb-section.open .pb-section-toggle { transform: rotate(180deg); color: var(--lime-deep); }
+.pb-section-body {
+  display: none;
+  padding: 14px 22px 16px 54px;
+  background: var(--cream);
+}
+.pb-section.open .pb-section-body { display: block; }
+.pb-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--border);
+}
+.pb-item:last-child { border-bottom: none; }
+.pb-check {
+  width: 14px; height: 14px;
+  border: 1.5px solid var(--ink-ghost);
+  border-radius: 2px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.pb-check.checked { background: var(--lime); border-color: var(--lime-deep); }
+.pb-item-content { flex: 1; }
+.pb-item-label {
+  font-size: 11.5px;
+  color: var(--ink);
+  font-weight: 500;
+  line-height: 1.4;
+  margin-bottom: 2px;
+}
+.pb-item-sub {
+  font-size: 10.5px;
+  color: var(--ink-light);
+  line-height: 1.5;
+}
+.pb-item-sub em {
+  font-style: normal;
+  color: var(--ink-mid);
+  font-weight: 400;
+}
+.pb-priority {
+  font-size: 8.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 2px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.pb-priority.critical { background: #FFE8E8; color: #8B2020; }
+.pb-priority.high { background: var(--surface-2); color: var(--ink-mid); }
+.meddic-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.meddic-letter {
+  width: 28px; height: 28px;
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--lime);
+  font-family: 'Syne', sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.meddic-full {
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.meddic-sub {
+  font-size: 10px;
+  color: var(--ink-light);
+  margin-left: 4px;
+}
+.playbook-note {
+  margin-top: 24px;
+  padding: 14px 18px;
+  background: var(--surface);
+  border-left: 3px solid var(--lime-deep);
+  border-radius: 0 4px 4px 0;
+  font-size: 11px;
+  color: var(--ink-mid);
+  line-height: 1.65;
+}
+.playbook-note strong { color: var(--ink); font-weight: 600; }
+</style>
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo"><span>Round</span> Treasury</div>
+  <div class="header-divider">/</div>
+  <div class="header-title">Sales Intelligence System</div>
+  <div class="header-right">
+    <div class="version-tag">v1.0 — Internal</div>
+  </div>
+</header>
+
+<nav class="tab-nav">
+  <button class="tab-btn active" onclick="showTab('discover')">
+    <span class="tab-number">1</span> Discover
+  </button>
+  <button class="tab-btn" onclick="showTab('products')">
+    <span class="tab-number">2</span> Products
+  </button>
+  <button class="tab-btn" onclick="showTab('match')">
+    <span class="tab-number">3</span> Value Match
+  </button>
+  <button class="tab-btn" onclick="showTab('playbook')">
+    <span class="tab-number">4</span> Playbook
+  </button>
+</nav>
+
+<!-- ═══════════════════════════════
+     TAB 1: DISCOVER
+═══════════════════════════════ -->
+<div id="tab-discover" class="tab-pane active">
+  <div class="discover-layout">
+    <nav class="sidebar">
+      <div class="sidebar-label">Personas</div>
+      <button class="persona-btn active" onclick="selectPersona(0)">Scaling Startup<span class="persona-sub">Head of Finance · Series A–C</span></button>
+      <button class="persona-btn" onclick="selectPersona(1)">Fund Manager<span class="persona-sub">Undeployed Capital · PE/VC</span></button>
+      <button class="persona-btn" onclick="selectPersona(2)">Fractional CFO<span class="persona-sub">Multi-client · Advisory</span></button>
+      <button class="persona-btn" onclick="selectPersona(3)">Mid Market CFO<span class="persona-sub">$20M–$200M Revenue</span></button>
+    </nav>
+    <div class="discover-main" id="discover-main"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+     TAB 2: PRODUCTS
+═══════════════════════════════ -->
+<div id="tab-products" class="tab-pane">
+  <div class="products-layout">
+    <div class="products-intro">
+      <h2>Round Product Suite</h2>
+      <p>Four integrated modules. Each maps to a specific job the buyer is trying to do — and the specific fix Round delivers. Expand each job to see the features and their value propositions.</p>
+    </div>
+    <div class="product-grid" id="product-grid"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+     TAB 3: MATCH
+═══════════════════════════════ -->
+<div id="tab-match" class="tab-pane">
+  <div class="match-layout">
+    <nav class="sidebar">
+      <div class="sidebar-label">Personas</div>
+      <button class="persona-btn active" onclick="selectMatchPersona(0)">Scaling Startup<span class="persona-sub">Head of Finance · Series A–C</span></button>
+      <button class="persona-btn" onclick="selectMatchPersona(1)">Fund Manager<span class="persona-sub">Undeployed Capital · PE/VC</span></button>
+      <button class="persona-btn" onclick="selectMatchPersona(2)">Fractional CFO<span class="persona-sub">Multi-client · Advisory</span></button>
+      <button class="persona-btn" onclick="selectMatchPersona(3)">Mid Market CFO<span class="persona-sub">$20M–$200M Revenue</span></button>
+    </nav>
+    <div class="match-main" id="match-main"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+     TAB 4: PLAYBOOK
+═══════════════════════════════ -->
+<div id="tab-playbook" class="tab-pane">
+  <div class="playbook-layout" id="playbook-layout"></div>
+</div>
+
+
+<script>
+// ══════════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════════
+
+const personas = [
+  {
+    title: "Scaling Startup",
+    subtitle: "Head of Finance, CFO, or CEO at a <strong>Series A–C company</strong> — post-raise cash sitting idle, no treasury function, reporting pressure, and infinite operational fires.",
+    jobs: [
+      {
+        name: "Maximize runway without sacrificing liquidity",
+        problems: [
+          {
+            text: "Post-raise cash sits in a checking account earning near-zero yield for months before anyone notices",
+            discovery: [
+              "Walk me through what happened to the cash after your last raise — where did it land and how long did it stay there?",
+              "Who in your org is responsible for deciding where excess cash lives right now?"
+            ],
+            exploration: [
+              "What's your current annualized yield on idle cash? If I told you you're leaving £X on the table per quarter, how would that land with your board?",
+              "What threshold of unoptimized yield would it take for this to become a board-level conversation?"
+            ]
+          },
+          {
+            text: "No treasury ownership — the team doesn't know what 'good' looks like, so no one advocates for change",
+            discovery: [
+              "Has treasury optimization ever come up in a board conversation or investor update? How was it handled?",
+              "What does your current bank relationship offer you in terms of yield products, and how did you evaluate those options?"
+            ],
+            exploration: [
+              "If you benchmarked your current cash return against a Series B peer, where do you think you'd land?",
+              "How much FTE time per month goes toward anything treasury-related today?"
+            ]
+          }
+        ]
+      },
+      {
+        name: "Maintain real-time cash visibility across all accounts",
+        problems: [
+          {
+            text: "Cash is fragmented across multiple banks with no single source of truth — the position is always stale",
+            discovery: [
+              "If I asked you right now how much cash you have and where it is — what would you tell me, and how confident are you in that number?",
+              "How many banking relationships are you managing today, and what does your reconciliation process look like?"
+            ],
+            exploration: [
+              "How long does it take to produce a cash position for a board update or investor ask?",
+              "Has fragmented visibility ever caused a near-miss — a payment that almost bounced, or a delay because you weren't sure which account to pull from?"
+            ]
+          },
+          {
+            text: "No early-warning system for runway — burn rate problems are discovered reactively, not proactively",
+            discovery: [
+              "How do you know when you're inside 12 months of runway? Is that a dashboard or a mental model?",
+              "Who sends the first alarm if cash falls below a threshold, and how fast does that happen?"
+            ],
+            exploration: [
+              "Have you ever been surprised by a cash position — discovered it was different than expected? What caused that?",
+              "What would it be worth to have automated runway projections that updated daily?"
+            ]
+          }
+        ]
+      },
+      {
+        name: "Eliminate manual treasury workflows and reclaim ops time",
+        problems: [
+          {
+            text: "Treasury management is pure manual overhead — spreadsheets, bank portals, copy-paste reconciliation every month",
+            discovery: [
+              "Describe your cash reconciliation process week to week — who does it, how long does it take, what tools are involved?",
+              "What does your month-end treasury close look like? How painful is it on a scale of 1–10?"
+            ],
+            exploration: [
+              "How many hours per month does your team spend on purely manual cash-related tasks?",
+              "If that time were freed up, what higher-leverage work would your finance team do instead?"
+            ]
+          }
+        ]
+      },
+      {
+        name: "Protect the balance sheet from concentration and counterparty risk",
+        problems: [
+          {
+            text: "100% of cash sits at a single bank — no diversification, and the SVB wake-up call has quietly faded",
+            discovery: [
+              "Post-SVB, what structural changes did you actually make to your banking setup? Where does that stand today?",
+              "Do you have a formal policy around maximum cash concentration at a single institution?"
+            ],
+            exploration: [
+              "What percentage of your cash is at your primary bank right now? What would your investors say if they knew?",
+              "If your primary bank had a 48-hour operational outage, how would that impact your ability to make payroll?"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    title: "Fund Manager (Undeployed Capital)",
+    subtitle: "GP, Partner, or Head of Finance at a <strong>PE, VC, or family office</strong> managing dry powder between deployment cycles — LP pressure, cash drag, and compliance complexity.",
+    jobs: [
+      {
+        name: "Generate yield on dry powder without impairing deployment speed",
+        problems: [
+          {
+            text: "Dry powder sits in a money market or checking account with no systematic optimization between capital calls",
+            discovery: [
+              "What does your current process look like for managing committed-but-undeployed capital between closes and calls?",
+              "Who is responsible for yield optimization on dry powder today — is that a formal responsibility or a background task?"
+            ],
+            exploration: [
+              "At your current AUM, what's the estimated yield delta between where you are and best-in-class treasury management?",
+              "What's the LP's expectation around cash drag — is it explicitly in your LPA or an implicit understanding?"
+            ]
+          },
+          {
+            text: "The liquidity ladder isn't optimized — too much in overnight when 30–90 day instruments could earn significantly more",
+            discovery: [
+              "How do you currently structure your liquidity — are you maintaining any duration ladder, or is everything in short-duration instruments?",
+              "When a deal comes together faster than expected, how do you handle the capital call liquidity crunch?"
+            ],
+            exploration: [
+              "What's your current split between same-day liquid, 24–48hr, and 7-day instruments? Was that allocation deliberate?",
+              "How much yield are you leaving on the table by keeping everything in overnight vs. extending slightly on the duration curve?"
+            ]
+          }
+        ]
+      },
+      {
+        name: "Satisfy LP reporting requirements on capital utilization",
+        problems: [
+          {
+            text: "LPs ask about treasury strategy and there's no crisp, automated answer — it's always a manual scramble",
+            discovery: [
+              "How do LPs typically ask about cash management — is it formal reporting, ad hoc requests, or LP advisory committee conversations?",
+              "What does your current LP reporting look like around capital utilization and yield on undeployed capital?"
+            ],
+            exploration: [
+              "Have you ever had an LP push back specifically on cash drag? What did that conversation look like?",
+              "If you could show LPs a real-time yield dashboard on undeployed capital, how would that change LP relations?"
+            ]
+          }
+        ]
+      },
+      {
+        name: "Manage treasury compliance, counterparty risk, and instrument selection",
+        problems: [
+          {
+            text: "Selecting among T-bills, money markets, and short-duration instruments requires expertise the team doesn't prioritize",
+            discovery: [
+              "Who selects the instruments you use for undeployed capital — is there a formal investment policy statement?",
+              "What constraints exist around instrument selection — fiduciary duty, LPA restrictions, counterparty ratings requirements?"
+            ],
+            exploration: [
+              "How often do you revisit your instrument mix? Is it reactive to rate moves or proactively managed?",
+              "If a system surfaced the optimal treasury allocation for your risk parameters daily, would that change your decisions?"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    title: "Fractional CFO",
+    subtitle: "Independent operator managing <strong>4–12 client relationships simultaneously</strong> — time is the constraint, differentiation is the challenge, and yield ROI is the proof point.",
+    jobs: [
+      {
+        name: "Deliver treasury insight across a book of clients without manual overhead",
+        problems: [
+          {
+            text: "No unified view across clients — each is a separate portal, spreadsheet, or bank login with no single command center",
+            discovery: [
+              "How do you currently maintain visibility into cash positions across all your clients simultaneously?",
+              "On a busy week, what does the process of pulling a current cash picture for each client actually look like?"
+            ],
+            exploration: [
+              "How many hours per week go to treasury-related tasks across your entire book?",
+              "If you could see all client cash positions in a single dashboard, how would that change what you proactively surface?"
+            ]
+          },
+          {
+            text: "Treasury optimization is reactive — you only look at it when a client asks, never systematically",
+            discovery: [
+              "When was the last time you proactively surfaced a treasury recommendation to a client before they asked?",
+              "What triggers a treasury conversation with a client — a board meeting, a fundraise, or something else?"
+            ],
+            exploration: [
+              "How much of your client work is truly proactive vs. reactive right now? What's the split?",
+              "If you had an automated alert when a client's idle cash crossed a threshold, how would that change your workflow?"
+            ]
+          }
+        ]
+      },
+      {
+        name: "Justify premium pricing through quantifiable, documented ROI",
+        problems: [
+          {
+            text: "Can't point to a dollar figure of yield generated for clients — treasury wins are invisible and unprovable",
+            discovery: [
+              "How do you currently articulate the value you deliver on treasury to clients? Is there a tangible number you can point to?",
+              "When a client pushes back on retainer fees, what's your strongest proof point of value?"
+            ],
+            exploration: [
+              "If you could show a client 'Round generated £X in yield this quarter you wouldn't have captured otherwise,' how would that change renewal conversations?",
+              "What's the average retainer size across your book, and how much runway do you have before clients question the ROI?"
+            ]
+          },
+          {
+            text: "Bigger advisory firms are packaging 'treasury as a service' and the positioning gap is widening",
+            discovery: [
+              "Are you seeing larger advisory platforms try to encroach on treasury in your client conversations?",
+              "What would a client need to hear from you to feel like your treasury capability is best-in-class?"
+            ],
+            exploration: [
+              "If a client asked 'what's your edge on treasury vs. going to a big-four advisory,' what would your answer be today?",
+              "What would it mean for your business model to offer AI-powered treasury as a differentiated, branded service?"
+            ]
+          }
+        ]
+      },
+      {
+        name: "Scale the practice without linearly adding time per client",
+        problems: [
+          {
+            text: "Every new client adds treasury overhead that doesn't get more efficient — there's an invisible ceiling on book size",
+            discovery: [
+              "As you've added clients, has the treasury-related workload per client gone up, down, or stayed flat?",
+              "Is there a client count ceiling you can feel — a number beyond which quality starts to degrade?"
+            ],
+            exploration: [
+              "If you could take the treasury workflow for one client and make it completely automated, how many additional clients could you serve?",
+              "What's the bottleneck that caps your book size today — is treasury specifically part of that answer?"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    title: "Mid Market CFO",
+    subtitle: "CFO at a <strong>£20M–£200M revenue company</strong> — treasury complexity is real but dedicated headcount doesn't exist, boards are asking harder questions, and optimization is perpetually deprioritized.",
+    jobs: [
+      {
+        name: "Build institutional-grade treasury without a dedicated treasury function",
+        problems: [
+          {
+            text: "The company has treasury-scale complexity but no treasury headcount — the CFO is the entire treasury team by default",
+            discovery: [
+              "Who owns treasury at your company day-to-day — is that you directly, a controller, or is it informally split across people?",
+              "At your revenue scale, do you have a treasury strategy or is it more of a treasury habit that evolved over time?"
+            ],
+            exploration: [
+              "How much of your personal bandwidth goes to treasury each week, and what's being deprioritized to make room?",
+              "If you could staff a dedicated treasury function, what would that person spend their time on? Is all of that truly necessary to have a human do?"
+            ]
+          },
+          {
+            text: "Treasury decisions are informal — no policy, no benchmarking, no documented process for the board to reference",
+            discovery: [
+              "Do you have a formal investment policy statement or treasury policy today, even a lightweight one?",
+              "How do you decide where to keep operating cash vs. reserve cash vs. longer-duration instruments — what's the framework?"
+            ],
+            exploration: [
+              "If your board asked 'what's our treasury policy?' in the next meeting, how would you answer that?",
+              "What would it take to have a documented, automated treasury policy that ran without your direct involvement?"
+            ]
+          }
+        ]
+      },
+      {
+        name: "Optimize yield and demonstrate cash performance to the board",
+        problems: [
+          {
+            text: "Cash optimization only happens when the board asks — reactive, not systematic, and always months behind where rates are",
+            discovery: [
+              "When did you last review and actively optimize your cash holdings? What prompted it?",
+              "Is there a board member or investor who's asked you about treasury performance in the last two quarters?"
+            ],
+            exploration: [
+              "What's your current blended yield on all cash and cash equivalents? How does that compare to where market rates are right now?",
+              "If you calculated the yield delta vs. best-available options on your current balance, what would that number be annually?"
+            ]
+          },
+          {
+            text: "Board cash reporting requires manual aggregation across multiple banking relationships — it's a recurring tax on finance time",
+            discovery: [
+              "How do you prepare the cash section of your board deck — what's the process and how long does it take?",
+              "How many banking relationships do you manage, and is there a unified view anywhere or is it always bank-by-bank?"
+            ],
+            exploration: [
+              "How many hours does your team spend each month just pulling together cash data for reporting purposes?",
+              "If that reporting were fully automated and real-time, what would you actually do with those hours?"
+            ]
+          }
+        ]
+      },
+      {
+        name: "Manage counterparty risk and protect the balance sheet at scale",
+        problems: [
+          {
+            text: "Counterparty concentration risk is known but structurally unactioned — the SVB moment created urgency, then it faded",
+            discovery: [
+              "After SVB, what structural changes did you actually make to your banking setup? Where does that stand 18 months later?",
+              "Do you have a formal counterparty concentration policy today? What's your defined max exposure at a single institution?"
+            ],
+            exploration: [
+              "What percentage of your cash is at your primary bank right now? What would your board say if that number came up?",
+              "If you wanted to auto-diversify across three institutions with automated sweeping, what has stopped you from doing that already?"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+];
+
+const products = [
+  {
+    id: 'p1',
+    tag: 'Product 01',
+    name: 'Unified Banking',
+    tagline: 'One real-time view across every account, bank, and currency',
+    jobs: [
+      {
+        label: 'See the full cash picture — instantly',
+        fixes: [
+          {
+            icon: '⬡',
+            name: '2,000+ Bank Connections via Plaid',
+            desc: 'Connect all existing bank accounts across institutions — no migration required, no new banking relationships needed.',
+            vp: 'Your current banks don\'t have to change. Round sits on top, pulls everything into one live feed, and eliminates the multi-portal log-in cycle permanently.'
+          },
+          {
+            icon: '⬡',
+            name: 'Real-Time Multi-Currency Dashboard',
+            desc: 'All accounts, all currencies (GBP/USD/EUR), all balances — live-updated, presented in a single interface your entire team can access.',
+            vp: 'The cash position question — "how much do we have and where?" — goes from a 2-hour exercise to a 30-second screenshot ready for the board.'
+          },
+          {
+            icon: '⬡',
+            name: 'Automated Runway & Burn Dashboard',
+            desc: 'Round calculates runway and burn rate automatically from live account balances, without any manual input or spreadsheet maintenance.',
+            vp: 'Runway is never estimated — it\'s live. Threshold alerts mean you know before the board asks, not after they\'ve already noticed something looks off.'
+          }
+        ]
+      },
+      {
+        label: 'Produce board-ready reporting without manual work',
+        fixes: [
+          {
+            icon: '⬡',
+            name: 'Live Cash Reporting Layer',
+            desc: 'Cash position reports, account summaries, and transaction histories generated automatically from live connected data.',
+            vp: 'The hours spent monthly pulling, formatting, and double-checking cash data for reporting disappear. What\'s left is a CFO function that\'s faster and more accurate than before.'
+          },
+          {
+            icon: '⬡',
+            name: 'Xero Integration',
+            desc: 'Round syncs with Xero to reconcile transactions and journal entries automatically, keeping accounting and treasury data aligned.',
+            vp: 'No more reconciliation debt between your banking layer and accounting system. Xero stays clean, month-end closes faster, and audit trails are always current.'
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'p2',
+    tag: 'Product 02',
+    name: 'Yield & Investment',
+    tagline: 'Idle cash earns institutional rates — automatically, safely, at any scale',
+    jobs: [
+      {
+        label: 'Make cash work without adding operational complexity',
+        fixes: [
+          {
+            icon: '⬡',
+            name: 'BlackRock Money Market Funds (GBP/USD/EUR)',
+            desc: 'Access BlackRock ICS Liquidity Funds across three currencies through Round\'s regulated investment infrastructure (via WealthKernel, FCA-regulated). Same-day liquidity from 1 day\'s notice.',
+            vp: 'Institutional-grade MMFs — previously only accessible to large corporates — are now available to any growth-stage company through Round. The rate delta vs. a standard corporate savings account is often 1–2% AER.'
+          },
+          {
+            icon: '⬡',
+            name: 'FSCS-Protected Savings via Insignis',
+            desc: 'Access 30+ savings account partners through Insignis (introduced by Round), auto-spread across institutions to maximize FSCS protection up to £120K per bank.',
+            vp: 'Counterparty diversification happens automatically. No manual account opening, no repetitive KYC, no bank-by-bank management. One setup; continuous protection.'
+          },
+          {
+            icon: '⬡',
+            name: 'Rule-Based Auto-Sweep',
+            desc: 'Define operating balance thresholds; Round\'s agents automatically move surplus cash into yield instruments and return it to operating accounts ahead of payroll, supplier payments, and scheduled outflows.',
+            vp: 'Cash earns yield until the moment it needs to move — zero manual intervention, zero risk of being caught short before payroll. The sweep logic runs overnight, on weekends, without anyone checking in.'
+          }
+        ]
+      },
+      {
+        label: 'Optimize the liquidity ladder against deployment schedule',
+        fixes: [
+          {
+            icon: '⬡',
+            name: 'Tiered Duration Instruments',
+            desc: 'Layer cash across overnight (MMFs), notice accounts (1–3 month), and fixed-term deposits (up to 6 months) depending on known outflow timing.',
+            vp: 'The yield curve is captured intelligently — not everything in overnight when 30-day instruments pay materially more. Round structures the ladder; you define the parameters.'
+          },
+          {
+            icon: '⬡',
+            name: 'Multi-Currency Yield Pots',
+            desc: 'Separate GBP, USD, and EUR balances each earn yield in their own currency without FX conversion friction.',
+            vp: 'Every currency earns. There\'s no FX drag from forcing USD reserves into GBP instruments while waiting for a deployment event.'
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'p3',
+    tag: 'Product 03',
+    name: 'Payments & Reconciliation',
+    tagline: 'Pay invoices, run payroll, and close the books — all from one treasury dashboard',
+    jobs: [
+      {
+        label: 'Pay supplier invoices without leaving Round',
+        fixes: [
+          {
+            icon: '⬡',
+            name: 'Invoice Management & AP Payments',
+            desc: 'Upload supplier invoices directly into Round. Review amounts, due dates, and payees in the treasury dashboard. Approve and execute payments in one click — no bank portal required, no copy-pasting account numbers.',
+            vp: 'Accounts payable and treasury collapse into one workflow. The finance team sees what\'s owed and what\'s available in the same view — eliminating the context-switch between AP tool, bank portal, and spreadsheet that eats time on every payment run.'
+          },
+          {
+            icon: '⬡',
+            name: 'Batch Invoice Scheduling',
+            desc: 'Schedule multiple supplier payments in advance, batched and timed against the live operating balance. Round checks liquidity before executing — no manual balance check required.',
+            vp: 'Payment runs that used to take 45 minutes of portal navigation happen in one scheduled action. Cash timing is automatic — Round confirms the balance is there before anything moves.'
+          }
+        ]
+      },
+      {
+        label: 'Run payroll directly from Treasury',
+        fixes: [
+          {
+            icon: '⬡',
+            name: 'Payroll Payments from Treasury',
+            desc: 'Upload payslips (CSV or direct), review the full payroll run, and execute payment to all employees in one batch — directly from your Round treasury account. No separate bank portal log-in, no manual per-employee transfers.',
+            vp: 'Payroll becomes a treasury event, not a separate monthly ordeal. The operating balance is checked automatically, the timing is coordinated against your yield sweep schedule, and every payment is logged with a full audit trail — all without touching a bank portal.'
+          },
+          {
+            icon: '⬡',
+            name: 'Payroll-Aware Auto-Sweep',
+            desc: 'Round\'s AI agent monitors upcoming payroll dates and automatically returns the right amount from yield instruments to the operating account ahead of the run — without manual intervention.',
+            vp: 'The risk of having cash "stuck" in a savings account when payroll runs is eliminated permanently. The agent watches the calendar so the CFO doesn\'t have to be.'
+          }
+        ]
+      },
+      {
+        label: 'Maintain controls and close the books faster',
+        fixes: [
+          {
+            icon: '⬡',
+            name: 'Configurable Approval Workflows',
+            desc: 'Every payment — invoice or payroll — has a requestor, approver, and executor captured. Approval chains are configurable by payment type, amount threshold, or team.',
+            vp: 'CFO-grade payment controls without adding headcount. The audit trail is always current for any investor, board member, or compliance review — no scramble to reconstruct who approved what.'
+          },
+          {
+            icon: '⬡',
+            name: 'Automated Bank Reconciliation',
+            desc: 'Round pulls live bank feeds and automatically matches transactions — including invoice payments and payroll — to expected entries. Unmatched items surface as exceptions; everything else resolves in the background.',
+            vp: 'Month-end close moves from a full-day reconciliation exercise to an exceptions-only review. Invoice payments and payroll are already matched — the only work left is the edge cases.'
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'p4',
+    tag: 'Product 04',
+    name: 'AI Finance Agent',
+    tagline: 'A treasury function that runs itself — policy-driven, always-on, human-supervised',
+    jobs: [
+      {
+        label: 'Run treasury operations without dedicated treasury headcount',
+        fixes: [
+          {
+            icon: '⬡',
+            name: 'Autonomous Onboarding Agent',
+            desc: 'Round\'s AI agent handles onboarding and setup across 30+ banking and treasury partners in the background — no forms, no paperwork queues, no manual coordination.',
+            vp: 'From zero to institutional treasury infrastructure in days, not the months it takes to manually open accounts, complete KYC, and establish banking relationships. The agent does the legwork while your team keeps working.'
+          },
+          {
+            icon: '⬡',
+            name: 'Intelligent Cash Monitoring & Rebalancing',
+            desc: 'Round agents continuously monitor operating accounts, detect upcoming outflow events (payroll, supplier payments), and automatically move cash back from yield instruments ahead of time.',
+            vp: 'The operational risk of having cash "stuck" in a savings account when payroll runs is eliminated. The system watches the clock so you don\'t have to.'
+          },
+          {
+            icon: '⬡',
+            name: 'Policy-Based Automation Engine',
+            desc: 'Define your treasury rules once — thresholds, instrument preferences, approval chains, concentration limits. Round executes against those rules continuously, every day.',
+            vp: 'Treasury policy stops being a document and starts being an operating system. The CFO defines strategy; Round executes it. This is what a treasury function looks like without the headcount.'
+          }
+        ]
+      },
+      {
+        label: 'Maintain control and oversight without doing the work',
+        fixes: [
+          {
+            icon: '⬡',
+            name: 'Human-Supervised Autonomy',
+            desc: 'All AI actions operate within user-defined policies and approval structures. Control always stays with humans — the agent executes within the boundaries you set.',
+            vp: 'Autonomy without opacity. Every action taken by Round\'s agent is logged, visible, and bounded by your policies. This is CFO-ready governance, not a black box.'
+          },
+          {
+            icon: '⬡',
+            name: '24/7 Live Support (Slack, Chat, Email)',
+            desc: 'Direct access to Round\'s team via Slack, in-app chat, and email — no ticket queues, no wait times, no support tiers.',
+            vp: 'For growing companies without a treasury team, having a responsive human backstop is part of the product. Questions get answered. Problems get solved. There\'s no flying solo.'
+          }
+        ]
+      }
+    ]
+  }
+];
+
+const matchData = [
+  // PERSONA 0: SCALING STARTUP
+  [
+    {
+      pain: "Post-raise cash sitting idle earning near-zero yield",
+      product: 'p2',
+      productName: 'Yield & Investment',
+      features: [
+        'BlackRock MMFs deliver institutional AER rates — often 1–2% above standard corporate savings',
+        'Rule-based auto-sweep activates the moment cash crosses your threshold',
+        'FSCS-protected savings partners (via Insignis) for any cash not in MMFs'
+      ],
+      bridge: "You said the cash has been sitting in your current account since the close. Based on typical Series B raise sizes, you\'re likely leaving £30K–£80K per quarter on the table in yield. Round\'s auto-sweep would have that working from day one — same-day liquidity, no lock-up, no treasury hire needed."
+    },
+    {
+      pain: "No single cash position — fragmented across multiple banks",
+      product: 'p1',
+      productName: 'Unified Banking',
+      features: [
+        '2,000+ bank connections via Plaid — no migration, no new banking relationships',
+        'Real-time multi-currency dashboard — all accounts live in one view',
+        'Automated runway and burn calculation from live balances'
+      ],
+      bridge: "You mentioned it takes hours to pull a cash position for a board update. With Round\'s unified banking layer, that becomes a 30-second screenshot — live, always accurate, with runway already calculated. No spreadsheet, no bank portals, no aggregation work."
+    },
+    {
+      pain: "Manual treasury overhead consuming finance team bandwidth",
+      product: 'p4',
+      productName: 'AI Finance Agent',
+      features: [
+        'Policy-based automation runs the sweep logic, reconciliation, and payment execution',
+        'Autonomous onboarding sets up banking/treasury partners without manual paperwork',
+        'Intelligent monitoring watches operating accounts and rebalances proactively'
+      ],
+      bridge: "The workflows you described — reconciliation, sweep decisions, bank portal management — are exactly what Round\'s agent handles. You define the rules once. Round executes them continuously, including overnight and on weekends. The hours that go to treasury today get reallocated."
+    },
+    {
+      pain: "100% cash at one bank — concentration risk unaddressed since SVB",
+      product: 'p2',
+      productName: 'Yield & Investment',
+      features: [
+        'Insignis integration spreads deposits across 30+ FSCS-protected institutions automatically',
+        'FSCS protection up to £120K per bank — no manual account management',
+        'Concentration limits configurable as a policy within Round\'s rules engine'
+      ],
+      bridge: "You mentioned nothing structurally changed since SVB. Round\'s Insignis integration auto-diversifies across FSCS-protected banks — one setup, continuous diversification. You define the max per institution; Round handles the rest. No new KYC, no new account opening, no ongoing management."
+    }
+  ],
+  // PERSONA 1: FUND MANAGER
+  [
+    {
+      pain: "Dry powder earning near-zero between capital calls",
+      product: 'p2',
+      productName: 'Yield & Investment',
+      features: [
+        'BlackRock MMFs with same-day liquidity available in GBP, USD, and EUR',
+        'Tiered duration instruments (overnight → 30/60/90-day) mapped to deployment schedule',
+        'Rule-based auto-sweep returns capital to operating accounts ahead of capital calls'
+      ],
+      bridge: "You described dry powder in a money market account earning near-zero. Round structures a liquidity ladder against your known deployment timeline — same-day access for deal liquidity, longer-duration instruments for capital not needed for 30–90 days. The yield delta is captured intelligently without impairing speed-to-close."
+    },
+    {
+      pain: "No LP-ready reporting on yield and capital utilization",
+      product: 'p1',
+      productName: 'Unified Banking',
+      features: [
+        'Real-time yield dashboard across all instruments and accounts',
+        'Complete transaction and allocation history exportable for LP reporting',
+        'Multi-currency positions shown together in one view'
+      ],
+      bridge: "You mentioned LP questions about cash drag come up in advisory committee conversations. Round\'s unified dashboard gives you a real-time yield report — what\'s earning, at what rate, for how long. That\'s a proactive LP deliverable, not a reactive scramble to answer a question."
+    },
+    {
+      pain: "Manual instrument selection with no systematic optimization",
+      product: 'p4',
+      productName: 'AI Finance Agent',
+      features: [
+        'Policy-based automation executes instrument selection against defined parameters',
+        'Continuous monitoring and rebalancing against your treasury policy',
+        'Risk and liquidity parameters set once, enforced automatically'
+      ],
+      bridge: "You currently select instruments reactively when rates move. Round\'s agent monitors continuously and rebalances against the parameters you define — risk tolerance, liquidity requirements, currency, concentration limits. Instrument selection moves from a quarterly conversation to a continuous, automated process."
+    }
+  ],
+  // PERSONA 2: FRACTIONAL CFO
+  [
+    {
+      pain: "No unified view across client book — each client is a separate workflow",
+      product: 'p1',
+      productName: 'Unified Banking',
+      features: [
+        '2,000+ bank connections — all clients\' accounts consolidated with appropriate access controls',
+        'Real-time balances across all client accounts in one dashboard',
+        'Threshold alerts surface issues before clients ask'
+      ],
+      bridge: "You described checking each client through a separate portal or spreadsheet. Round gives you a single view across your entire book — all clients, all accounts, live. The threshold alerts mean you know before a client does when something needs attention. That\'s the move from reactive to proactive."
+    },
+    {
+      pain: "Can't quantify yield ROI to justify retainer fees",
+      product: 'p2',
+      productName: 'Yield & Investment',
+      features: [
+        'Per-client yield tracking — exact amount generated vs. baseline corporate savings rate',
+        'Automated reporting on cash performance vs. what would have been earned otherwise',
+        'Documentable proof point for every renewal and fee conversation'
+      ],
+      bridge: "You said treasury value is invisible in client conversations. Round tracks exactly how much yield it\'s generated for each client — and what they\'d have earned in a standard account. That\'s a number you put in your renewal deck. \'Round generated £X in yield this quarter you wouldn\'t have captured\' is a completely different conversation than \'we manage your treasury.\'"
+    },
+    {
+      pain: "Book size capped by manual treasury overhead per client",
+      product: 'p4',
+      productName: 'AI Finance Agent',
+      features: [
+        'Policy-based automation means each new client adds minimal incremental treasury work',
+        'Autonomous monitoring handles sweep logic, rebalancing, and threshold alerts per client',
+        'Scales across the entire book — the agent doesn\'t get more expensive as you add clients'
+      ],
+      bridge: "The ceiling you described — where quality degrades as you add clients — is a manual overhead ceiling, not a capacity ceiling. Round\'s agent handles the per-client treasury execution. Each new client adds almost no incremental work on your end. The book grows; your treasury overhead doesn\'t."
+    },
+    {
+      pain: "Competitors packaging treasury-as-a-service as a differentiator",
+      product: 'p4',
+      productName: 'AI Finance Agent',
+      features: [
+        'AI agent positions you as offering institutional-grade, technology-enabled treasury',
+        'Round provides the infrastructure; you provide the strategy and judgment',
+        'A differentiated offering that big-four advisory can\'t replicate at your price point'
+      ],
+      bridge: "When a client asks what your edge is on treasury, the answer becomes: \'I use Round — an AI-powered treasury platform that monitors your cash 24/7, auto-optimizes yield, and generates a performance report you can review monthly.\' That\'s not a point of parity with big advisory; it\'s a different category."
+    }
+  ],
+  // PERSONA 3: MID MARKET CFO
+  [
+    {
+      pain: "Treasury-scale complexity with no treasury headcount — the CFO does it all",
+      product: 'p4',
+      productName: 'AI Finance Agent',
+      features: [
+        'Policy-based automation is effectively a treasury function-in-a-box',
+        'Agent handles monitoring, rebalancing, sweep logic, and exception surfacing',
+        'CFO defines parameters and oversight; Round executes the day-to-day'
+      ],
+      bridge: "What you described — you being the treasury team — is exactly the problem Round was built for. You define the policy once: thresholds, instruments, concentration limits, approval chains. Round executes against those rules continuously. The daily and weekly tasks that eat your bandwidth disappear. You become the strategic oversight layer, not the operator."
+    },
+    {
+      pain: "No documented treasury policy — informal decisions, no board-ready framework",
+      product: 'p4',
+      productName: 'AI Finance Agent',
+      features: [
+        'Rules engine codifies treasury policy — documented, version-controlled, board-reviewable',
+        'Approval chains, thresholds, and instrument preferences are explicit and auditable',
+        'Policy becomes a living system, not a static document that gets ignored'
+      ],
+      bridge: "You said there\'s no formal treasury policy. When you configure Round\'s rules engine — thresholds, instruments, approval chains — that configuration is your treasury policy, in an automated, always-enforced form. If the board asks, you show them the system. That\'s a far stronger answer than a PDF."
+    },
+    {
+      pain: "Board cash reporting is a monthly manual aggregation exercise",
+      product: 'p1',
+      productName: 'Unified Banking',
+      features: [
+        'Live cash dashboard replaces manual aggregation across banking relationships',
+        'All accounts, all currencies updated in real time — always board-ready',
+        'Xero integration keeps accounting data synchronized automatically'
+      ],
+      bridge: "You mentioned the cash section of your board deck takes hours to pull together. Round\'s unified dashboard makes that section live and always-current — it\'s a screenshot, not an exercise. The hours your team spends on cash aggregation each month get reallocated to higher-value work."
+    },
+    {
+      pain: "Counterparty concentration unresolved — SVB urgency has faded",
+      product: 'p2',
+      productName: 'Yield & Investment',
+      features: [
+        'Insignis integration auto-diversifies across 30+ FSCS-protected banks',
+        'Max concentration per institution is a policy parameter — enforced automatically',
+        'No new account opening, no repetitive KYC — one setup, continuous diversification'
+      ],
+      bridge: "You described the SVB urgency fading without the structural change happening. Round\'s Insignis integration solves this permanently — you set the max concentration per institution, Round diversifies automatically. The barrier you described — the friction of opening new accounts — is removed. One setup and it\'s done."
+    }
+  ]
+];
+
+// ══════════════════════════════════════════════
+// TAB CONTROL
+// ══════════════════════════════════════════════
+
+function showTab(tab) {
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  const btns = document.querySelectorAll('.tab-btn');
+  const tabIdx = ['discover','products','match','playbook'].indexOf(tab);
+  btns[tabIdx].classList.add('active');
+}
+
+// ══════════════════════════════════════════════
+// DISCOVER SECTION
+// ══════════════════════════════════════════════
+
+let activePersona = 0;
+let openJobs = {};
+let openProblems = {};
+
+function selectPersona(idx) {
+  activePersona = idx;
+  openJobs = {};
+  openProblems = {};
+  document.querySelectorAll('#tab-discover .persona-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+  renderDiscover();
+}
+
+function toggleJob(jIdx) {
+  openJobs[jIdx] = !openJobs[jIdx];
+  if (!openJobs[jIdx]) openProblems[jIdx] = {};
+  renderDiscover();
+}
+
+function toggleProblem(jIdx, pIdx) {
+  if (!openProblems[jIdx]) openProblems[jIdx] = {};
+  openProblems[jIdx][pIdx] = !openProblems[jIdx][pIdx];
+  renderDiscover();
+}
+
+function renderDiscover() {
+  const p = personas[activePersona];
+  let html = `
+    <div class="persona-head">
+      <div class="persona-title">${p.title}</div>
+      <div class="persona-desc">${p.subtitle}</div>
+    </div>
+    <div class="section-eyebrow">Jobs to be done — expand to reveal problems & discovery questions</div>
+    <div class="job-list">
+  `;
+  p.jobs.forEach((job, jIdx) => {
+    const open = !!openJobs[jIdx];
+    html += `<div class="job-card ${open ? 'open' : ''}" id="job-${jIdx}">
+      <div class="job-header" onclick="toggleJob(${jIdx})">
+        <span class="job-num">J${String(jIdx+1).padStart(2,'0')}</span>
+        <span class="job-name">${job.name}</span>
+        <span class="toggle-icon">▾</span>
+      </div>
+      <div class="problems-area">`;
+    job.problems.forEach((prob, pIdx) => {
+      const popen = !!(openProblems[jIdx] && openProblems[jIdx][pIdx]);
+      html += `<div class="problem-item ${popen ? 'open' : ''}">
+        <div class="problem-header" onclick="toggleProblem(${jIdx},${pIdx})">
+          <span class="p-dot"></span>
+          <span class="p-text">"${prob.text}"</span>
+          <span class="p-toggle">▾</span>
+        </div>
+        <div class="questions-area">
+          <div class="q-block">
+            <div class="q-label-row"><span class="q-badge disc">Discovery</span><span class="q-hint">Open — uncover if the problem exists</span></div>
+            <div class="q-list">${prob.discovery.map(q => `<div class="q-item">${q}</div>`).join('')}</div>
+          </div>
+          <div class="q-block">
+            <div class="q-label-row"><span class="q-badge expl">Exploration</span><span class="q-hint">Measure — quantify severity & urgency</span></div>
+            <div class="q-list">${prob.exploration.map(q => `<div class="q-item expl-q">${q}</div>`).join('')}</div>
+          </div>
+        </div>
+      </div>`;
+    });
+    html += `</div></div>`;
+  });
+  html += `</div>
+    <div class="discover-legend">
+      <div class="legend-item"><div class="legend-swatch" style="background:var(--lime)"></div>Discovery — surface the problem</div>
+      <div class="legend-item"><div class="legend-swatch" style="background:var(--ink)"></div>Exploration — measure & quantify pain</div>
+    </div>`;
+  document.getElementById('discover-main').innerHTML = html;
+}
+
+// ══════════════════════════════════════════════
+// PRODUCTS SECTION
+// ══════════════════════════════════════════════
+
+let openProductJobs = {};
+
+function toggleProductJob(pid, jIdx) {
+  const key = pid + '-' + jIdx;
+  openProductJobs[key] = !openProductJobs[key];
+  renderProducts();
+}
+
+function renderProducts() {
+  const grid = document.getElementById('product-grid');
+  let html = '';
+  products.forEach(prod => {
+    html += `<div class="product-card ${prod.id}">
+      <div class="product-card-header">
+        <div class="product-tag">${prod.tag}</div>
+        <div class="product-name">${prod.name}</div>
+        <div class="product-tagline">${prod.tagline}</div>
+      </div>
+      <div class="product-jobs">`;
+    prod.jobs.forEach((job, jIdx) => {
+      const key = prod.id + '-' + jIdx;
+      const open = !!openProductJobs[key];
+      html += `<div class="product-job ${open ? 'open' : ''}">
+        <div class="pj-header" onclick="toggleProductJob('${prod.id}',${jIdx})">
+          <span class="pj-label">${job.label}</span>
+          <span class="pj-toggle">▾</span>
+        </div>
+        <div class="fixes-area">`;
+      job.fixes.forEach(fix => {
+        html += `<div class="fix-item">
+          <div class="fix-header">
+            <div class="fix-icon">${fix.icon}</div>
+            <div class="fix-name">${fix.name}</div>
+          </div>
+          <div class="fix-desc">${fix.desc}</div>
+          <div class="fix-vp">
+            <div class="fix-vp-label">Value Proposition</div>
+            <div class="fix-vp-text">${fix.vp}</div>
+          </div>
+        </div>`;
+      });
+      html += `</div></div>`;
+    });
+    html += `</div></div>`;
+  });
+  grid.innerHTML = html;
+}
+
+// ══════════════════════════════════════════════
+// MATCH SECTION
+// ══════════════════════════════════════════════
+
+let activeMatchPersona = 0;
+let openMatchCards = {};
+
+function selectMatchPersona(idx) {
+  activeMatchPersona = idx;
+  openMatchCards = {};
+  document.querySelectorAll('#tab-match .persona-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+  renderMatch();
+}
+
+function toggleMatchCard(idx) {
+  openMatchCards[idx] = !openMatchCards[idx];
+  renderMatch();
+}
+
+function renderMatch() {
+  const data = matchData[activeMatchPersona];
+  const persona = personas[activeMatchPersona];
+  const pillClass = { p1: 'pill-p1', p2: 'pill-p2', p3: 'pill-p3', p4: 'pill-p4' };
+  const prodIcon = { p1: '⬡ Unified Banking', p2: '⬡ Yield & Investment', p3: '⬡ Payments & Reconciliation', p4: '⬡ AI Finance Agent' };
+
+  let html = `
+    <div class="match-intro">
+      <h2>Pain → Product Bridge</h2>
+      <p>Mapped for <strong>${persona.title}</strong>. Once you've discovered a pain in Section 1, use this to connect it directly to the Round product that fixes it — and the exact language to bridge from their problem to your pitch.</p>
+    </div>
+    <div class="match-cards">
+  `;
+
+  data.forEach((item, idx) => {
+    const open = !!openMatchCards[idx];
+    html += `<div class="match-card ${open ? 'open' : ''}">
+      <div class="match-card-header" onclick="toggleMatchCard(${idx})">
+        <span class="match-pain-tag">Pain ${String(idx+1).padStart(2,'0')}</span>
+        <span class="match-pain-text">${item.pain}</span>
+        <span class="match-toggle">▾</span>
+      </div>
+      <div class="match-body">
+        <div>
+          <div class="match-col-label">Round Product</div>
+          <div class="product-pill ${pillClass[item.product]}">${prodIcon[item.product]}</div>
+          <div class="match-col-label" style="margin-top:12px">Key Features That Fix This</div>
+          <div class="match-feature-list">
+            ${item.features.map(f => `<div class="match-feature">${f}</div>`).join('')}
+          </div>
+        </div>
+        <div style="display:flex;align-items:flex-start">
+          <div style="width:100%">
+            <div class="match-col-label">Positioning Hint</div>
+            <div style="font-size:10.5px;color:var(--ink-light);line-height:1.6;font-style:italic;border-left:2px solid var(--border-strong);padding-left:12px">
+              Use this to internally orient before speaking — not a script.
+            </div>
+          </div>
+        </div>
+        <div class="bridge-box">
+          <div class="bridge-label">Value Bridge — how to connect pain to product</div>
+          <div class="bridge-text">${item.bridge}</div>
+        </div>
+      </div>
+    </div>`;
+  });
+
+  html += `</div>`;
+  document.getElementById('match-main').innerHTML = html;
+}
+
+// ══════════════════════════════════════════════
+// PLAYBOOK
+// ══════════════════════════════════════════════
+
+const playbookStages = [
+  {
+    id: 'cold',
+    badge: 'cold',
+    badgeText: '01 — Cold Call',
+    heading: 'After Every Cold Call',
+    meta: 'Before hanging up or closing the email thread — capture this. Every item left blank is a gap that kills discovery call prep.',
+    sections: [
+      {
+        icon: '!',
+        iconClass: 'must',
+        title: 'Must-Capture: ICP & Company Snapshot',
+        items: [
+          { label: 'Persona confirmed', sub: 'Exact title, not assumed. Head of Finance ≠ CFO ≠ CEO handling finance.', priority: 'critical' },
+          { label: 'Company stage & size', sub: 'Series A/B/C, revenue band, or AUM (fund). Recent raise if mentioned.', priority: 'critical' },
+          { label: 'Headcount (finance team specifically)', sub: 'Are they a team of 1 or do they have a controller?', priority: 'high' },
+          { label: 'Rough cash position or raise amount', sub: 'If volunteered — this sizes the yield opportunity immediately.', priority: 'high' }
+        ]
+      },
+      {
+        icon: '!',
+        iconClass: 'must',
+        title: 'Must-Capture: The Hook',
+        items: [
+          { label: 'What specific signal got the meeting', sub: '<em>Not "they seemed interested." What word, problem, or trigger made them say yes?</em>', priority: 'critical' },
+          { label: 'Pain language they actually used', sub: 'Verbatim if possible. Their words beat yours in the next call.', priority: 'critical' },
+          { label: 'Any trigger event mentioned', sub: 'New raise, new hire, board pressure, SVB reference, rate environment frustration.', priority: 'critical' }
+        ]
+      },
+      {
+        icon: '!',
+        iconClass: 'must',
+        title: 'Must-Capture: Current State (whatever they volunteered)',
+        items: [
+          { label: 'Where their cash currently lives', sub: 'One bank? Multiple? Named institutions? Current account only?', priority: 'high' },
+          { label: 'Any tool or process mentioned', sub: 'Spreadsheet, another TMS, bank\'s own portal, nothing formal.', priority: 'high' },
+          { label: 'Stakeholders mentioned in passing', sub: 'Did they reference a board member, investor, or other decision-maker?', priority: 'high' }
+        ]
+      },
+      {
+        icon: '→',
+        iconClass: 'action',
+        title: 'Next Step: Locked Before Hanging Up',
+        items: [
+          { label: 'Specific date + time confirmed for exploration call', sub: 'Not "let\'s find time." A calendar invite sent before the call ends.', priority: 'critical' },
+          { label: 'Agenda stated and agreed', sub: '<em>"We\'ll spend 30 minutes on your current setup and where the gaps are. I\'ll show you what Round does in the last 10."</em>', priority: 'critical' },
+          { label: 'Who else should be on the exploration call', sub: 'Ask directly: "Is there anyone else you\'d want to include — finance team, ops lead?"', priority: 'high' }
+        ]
+      },
+      {
+        icon: '→',
+        iconClass: 'action',
+        title: 'Pre-Exploration Research Checklist',
+        items: [
+          { label: 'Crunchbase / Tracxn — raise history, investors, stage', sub: 'Size the cash opportunity before the call. Know the raise amount.', priority: 'high' },
+          { label: 'LinkedIn — exact title, tenure, finance team size', sub: 'Validate ICP fit. Check for recent hires that signal growth.', priority: 'high' },
+          { label: 'Company website — product, markets, geography', sub: 'Spot multi-currency signals. Know their business.', priority: 'high' },
+          { label: 'Any press / news in last 6 months', sub: 'New funding, expansion, leadership changes — use as context setters.', priority: 'high' },
+          { label: 'Round product fit hypothesis', sub: '<em>Before the call, decide: which 1–2 modules are most likely to land? Lead with those.</em>', priority: 'critical' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'exploration',
+    badge: 'expl',
+    badgeText: '02 — Exploration Call',
+    heading: 'After Every Exploration Call',
+    meta: 'The exploration call\'s only job is to qualify or disqualify — fast. These are the things you must know before the call ends. Blanks here mean a wasted demo.',
+    sections: [
+      {
+        icon: 'M',
+        iconClass: 'meddic',
+        meddic: { letter: 'M', full: 'Metrics', sub: '— quantify the pain in their numbers' },
+        title: 'Metrics — Quantify the Pain',
+        items: [
+          { label: 'Current yield % or £ on idle cash', sub: 'Ask directly. If they don\'t know, that\'s the problem. Note: "They had no idea" is a qualifying signal.', priority: 'critical' },
+          { label: 'Total cash / cash equivalents balance', sub: 'Approximate is fine. Needed to size the yield opportunity.', priority: 'critical' },
+          { label: 'Number of active banking relationships', sub: 'Signals complexity and diversification gaps.', priority: 'high' },
+          { label: 'Hours/week on manual treasury tasks', sub: 'Finance team time. Reconciliation, reporting, portal management.', priority: 'high' },
+          { label: 'Time to produce a cash position for board', sub: 'Minutes = already solved. Hours = acute pain. "I don\'t know" = biggest pain.', priority: 'high' },
+          { label: 'Finance team headcount', sub: 'Sizes the bandwidth problem. Solo CFO vs. team of 3 are different conversations.', priority: 'high' }
+        ]
+      },
+      {
+        icon: 'E',
+        iconClass: 'meddic',
+        meddic: { letter: 'E', full: 'Economic Buyer', sub: '— find who actually signs' },
+        title: 'Economic Buyer — Who Signs?',
+        items: [
+          { label: 'Who in the org has budget authority for this decision', sub: 'Not who\'s enthusiastic. Who can say yes AND release funds?', priority: 'critical' },
+          { label: 'Have you met them? Are they on this call?', sub: 'If not — what does getting in front of them require?', priority: 'critical' },
+          { label: 'What does the economic buyer care about most', sub: 'Board optics? Cost savings? Risk reduction? Time savings? Know before the demo.', priority: 'critical' },
+          { label: 'Who is NOT in the room that needs to be', sub: 'Map the org. Is there a COO, board member, or investor who influences the decision?', priority: 'high' }
+        ]
+      },
+      {
+        icon: 'D',
+        iconClass: 'meddic',
+        meddic: { letter: 'D', full: 'Decision Criteria', sub: '— what does "good" look like to them' },
+        title: 'Decision Criteria — What Does Win Look Like?',
+        items: [
+          { label: 'Is this primarily a yield play, time-savings play, or risk play', sub: '<em>Ask: "If this solves one thing, what\'s the most valuable thing it solves?"</em>', priority: 'critical' },
+          { label: 'What would Round need to demonstrate in the demo to earn the business', sub: 'Ask directly. Calibrate the demo before you book it.', priority: 'critical' },
+          { label: 'What would make them choose Round over doing nothing', sub: 'The "do nothing" competitor is always the hardest to beat.', priority: 'high' },
+          { label: 'Any non-negotiables (security, FSCS, FCA regulation, Xero integration)', sub: 'Surface blockers early. Better to know now than at legal review.', priority: 'high' }
+        ]
+      },
+      {
+        icon: 'D',
+        iconClass: 'meddic',
+        meddic: { letter: 'D', full: 'Decision Process', sub: '— map the path from yes to signed' },
+        title: 'Decision Process — Steps to Closed',
+        items: [
+          { label: 'Steps from verbal yes to signed contract', sub: '<em>Ask: "Walk me through how a decision like this typically gets made here."</em>', priority: 'critical' },
+          { label: 'Is there a procurement, IT security, or legal review step', sub: 'For mid-market CFOs especially — legal and IT can add 4–8 weeks.', priority: 'critical' },
+          { label: 'Who else evaluates or needs to sign off', sub: 'Investors? Board member? Co-founder? Don\'t get surprised in stage 3.', priority: 'high' },
+          { label: 'Are they evaluating any other solutions', sub: 'Competing TMS, their bank\'s own tool, or spreadsheets-as-a-permanent-solution?', priority: 'high' },
+          { label: 'What could stall or kill this deal', sub: 'Ask the champion directly. They know. Most reps never ask.', priority: 'critical' }
+        ]
+      },
+      {
+        icon: 'I',
+        iconClass: 'meddic',
+        meddic: { letter: 'I', full: 'Identify Pain', sub: '— the champion\'s pain, not just the company\'s' },
+        title: 'Identify Pain — Personal & Institutional',
+        items: [
+          { label: '#1 pain articulated in their own words', sub: 'Verbatim. This is what you open the demo with. Never paraphrase it away.', priority: 'critical' },
+          { label: 'Is the pain personally felt by the champion', sub: 'Company pain vs. personal pain are different. Personal pain creates urgency.', priority: 'critical' },
+          { label: 'What happens if nothing changes in 6 months', sub: '<em>Ask directly: "What\'s the cost of not solving this?"</em> Silence here = low urgency.', priority: 'critical' },
+          { label: 'Pain intensity rating', sub: 'Inconvenience / Operational inefficiency / Board-level issue / Existential risk. Know which tier you\'re in.', priority: 'high' },
+          { label: 'Has this been raised with the board or investors yet', sub: 'If yes — urgency exists. If no — either low priority or they\'re carrying it alone.', priority: 'high' }
+        ]
+      },
+      {
+        icon: 'C',
+        iconClass: 'meddic',
+        meddic: { letter: 'C', full: 'Champion', sub: '— test their commitment before the demo' },
+        title: 'Champion — Test Before You Invest',
+        items: [
+          { label: 'Who is my internal advocate in this deal', sub: 'The person who wants this to happen and will push for it when you\'re not in the room.', priority: 'critical' },
+          { label: 'Does the champion have access to the economic buyer', sub: 'A champion without exec access can\'t close anything.', priority: 'critical' },
+          { label: 'Have you tested their commitment', sub: '<em>Ask: "If the demo lands, would you push for this internally?"</em> Hedging = yellow flag.', priority: 'critical' },
+          { label: 'What does the champion need from you to sell internally', sub: 'A one-pager? ROI calc? Customer reference? Build their sales kit.', priority: 'high' },
+          { label: 'What\'s in it for them personally if this gets implemented', sub: 'Time back, board recognition, professional credibility. Know their personal win.', priority: 'high' }
+        ]
+      },
+      {
+        icon: '→',
+        iconClass: 'action',
+        title: 'Fit & Next Steps',
+        items: [
+          { label: 'Which Round modules map strongest to confirmed pain', sub: 'Unified Banking / Yield & Investment / Payments / AI Agent — rank them by fit.', priority: 'critical' },
+          { label: 'Integration requirements confirmed', sub: 'Xero? Which banks? Multi-currency needed? Any ERP?', priority: 'high' },
+          { label: 'Urgency driver identified', sub: 'What creates timeline pressure? Board meeting, new raise, rate environment, audit, hire?', priority: 'critical' },
+          { label: 'Qualified or disqualified — decision made before you leave the call', sub: '<em>If you can\'t answer M, I, and C — you\'re not ready to demo. Ask for one more call.</em>', priority: 'critical' },
+          { label: 'Next step locked with specific date, attendees, and agenda', sub: 'Demo with the economic buyer in the room. No economic buyer = don\'t book it.', priority: 'critical' }
+        ]
+      }
+    ]
+  }
+];
+
+let openPbSections = {};
+
+function togglePbSection(stageId, sIdx) {
+  const key = stageId + '-' + sIdx;
+  openPbSections[key] = !openPbSections[key];
+  renderPlaybook();
+}
+
+function toggleCheck(el) {
+  el.classList.toggle('checked');
+}
+
+function renderPlaybook() {
+  const layout = document.getElementById('playbook-layout');
+  let html = `
+    <div class="playbook-intro">
+      <h2>Master Salesperson Playbook</h2>
+      <p>What a top Round rep must capture and know at every stage — consistent across all four ICPs. These aren't suggestions. Anything left blank going into a demo is a gap the prospect will find before you do.</p>
+    </div>
+    <div class="playbook-stage-grid">
+  `;
+
+  playbookStages.forEach(stage => {
+    html += `<div class="playbook-stage">
+      <div class="playbook-stage-header">
+        <div class="stage-badge ${stage.badge}">${stage.badgeText}</div>
+        <div class="stage-heading">${stage.heading}</div>
+        <div class="stage-meta">${stage.meta}</div>
+      </div>
+      <div class="playbook-body">`;
+
+    stage.sections.forEach((sec, sIdx) => {
+      const key = stage.id + '-' + sIdx;
+      const open = !!openPbSections[key];
+      html += `<div class="pb-section ${open ? 'open' : ''}">
+        <div class="pb-section-header" onclick="togglePbSection('${stage.id}',${sIdx})">
+          <div class="pb-section-icon ${sec.iconClass}">${sec.icon}</div>
+          <span class="pb-section-title">${sec.title}</span>
+          <span class="pb-section-toggle">▾</span>
+        </div>
+        <div class="pb-section-body">`;
+
+      if (sec.meddic) {
+        html += `<div class="meddic-label">
+          <div class="meddic-letter">${sec.meddic.letter}</div>
+          <span class="meddic-full">${sec.meddic.full}</span>
+          <span class="meddic-sub">${sec.meddic.sub}</span>
+        </div>`;
+      }
+
+      sec.items.forEach((item, iIdx) => {
+        const checkId = `chk-${stage.id}-${sIdx}-${iIdx}`;
+        html += `<div class="pb-item">
+          <div class="pb-check" id="${checkId}" onclick="toggleCheck(this)"></div>
+          <div class="pb-item-content">
+            <div class="pb-item-label">${item.label}</div>
+            <div class="pb-item-sub">${item.sub}</div>
+          </div>
+          <div class="pb-priority ${item.priority}">${item.priority === 'critical' ? 'Must' : 'High'}</div>
+        </div>`;
+      });
+
+      html += `</div></div>`;
+    });
+
+    html += `</div>
+      <div class="playbook-note" style="margin:16px;margin-top:0;">
+        ${stage.id === 'cold'
+          ? '<strong>The cold call\'s only deliverable:</strong> A confirmed, calendared exploration call with an agenda the prospect has agreed to. Everything else is context. If you don\'t have the meeting locked, the call didn\'t close.'
+          : '<strong>The exploration call\'s only deliverable:</strong> A qualified or disqualified deal — and a demo booked only if M, I, and C are confirmed. A demo without a champion, a quantified pain, and a path to the economic buyer is theatre.'}
+      </div>
+    </div>`;
+  });
+
+  html += `</div>`;
+  layout.innerHTML = html;
+}
+
+
+renderDiscover();
+renderProducts();
+renderMatch();
+renderPlaybook();
+</script>
+</body>
+</html>
